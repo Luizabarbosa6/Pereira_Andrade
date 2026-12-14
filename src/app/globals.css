@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem; /* altura do header fixo */
+  }
+
+  body {
+    @apply bg-background font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme("colors.blue.DEFAULT");
+    outline-offset: 2px;
+  }
+
+  /* Seções navy marcam data-theme="dark" para o foco continuar visível */
+  [data-theme="dark"] :focus-visible {
+    outline-color: theme("colors.gold.DEFAULT");
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+
+/* Grão sutil sobre o fundo, dá textura de papel */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Pulso lento e discreto para o botão flutuante do WhatsApp */
+@keyframes soft-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(205 176 127 / 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 14px rgb(205 176 127 / 0);
+  }
+}
+
+@layer utilities {
+  .animate-soft-pulse {
+    animation: soft-pulse 3.5s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-soft-pulse {
+      animation: none;
+    }
+  }
+}
